@@ -1,0 +1,26 @@
+{
+  "name": "documenten-regiecentrum",
+  "version": "3.5.0",
+  "private": true,
+  "description": "Lokale documenten-app met opslag op een eigen serverlocatie.",
+  "scripts": {
+    "start": "node server.js",
+    "build:win": "pkg server.js --target node18-win-x64   --output dist/DocumentenRegiecentrum.exe",
+    "build:linux": "pkg server.js --target node18-linux-x64 --output dist/DocumentenRegiecentrum",
+    "build:mac": "pkg server.js --target node18-macos-x64 --output dist/DocumentenRegiecentrum-mac",
+    "build:all": "npm run build:win && npm run build:linux && npm run build:mac"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ],
+    "targets": [
+      "node18-win-x64",
+      "node18-linux-x64",
+      "node18-macos-x64"
+    ]
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  }
+}
